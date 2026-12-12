@@ -1942,13 +1942,12 @@ const ResumeEditor = () => {
               </div>
               {resume.projects.map((item, index) => (
                 <ListCard key={index} title={item.title || makeListTitle("projects", index)} onRemove={() => removeListItem("projects", index)}>
-                  <Field label="Project title" value={item.title} placeholder="AI Resume Builder" hint="Name of the project." sanitize={sanitizeTextOnly} onChange={(v) => updateListItem("projects", index, "title", v)} />
+                  <Field label="Project title" value={item.title} placeholder="AI Resume Builder" hint="Name of the project." onChange={(v) => updateListItem("projects", index, "title", v)} />
                   <Field 
                     label="Description" 
                     value={item.description} 
                     placeholder="Built a resume builder with ATS scoring."
                     hint="Explain what the project does. Example: Created a web app for resume creation."
-                    sanitize={sanitizeStrictText}
                     onChange={(v) => updateListItem("projects", index, "description", v)} 
                     textarea 
                   />
